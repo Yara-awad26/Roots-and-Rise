@@ -1,0 +1,116 @@
+/* ==========================================================================
+   home.css — landing page (index.php)   Owner: Member 1
+   ========================================================================== */
+
+.hero {
+  padding-block: var(--space-2xl);
+  background-color: var(--color-primary-tint);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.hero__eyebrow {
+  align-self: flex-start;
+}
+
+.hero__title {
+  font-size: var(--font-size-h1);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.hero__art {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__logo {
+  inline-size: min(70%, 16rem);
+  block-size: auto;
+}
+
+@media (min-width: 992px) {
+  .hero__inner {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+/* Value points */
+.value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.value__title {
+  font-size: var(--font-size-h4);
+}
+
+/* How it works: numbered steps */
+.steps {
+  display: grid;
+  gap: var(--space-lg);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+@media (min-width: 600px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.steps__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  counter-increment: step;
+}
+
+.steps__item::before {
+  content: counter(step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-strong);
+  color: var(--color-on-primary-strong);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.steps__title {
+  font-size: var(--font-size-h4);
+}
+
+/* Situation shortcut list */
+.situation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+/* About block at the bottom of the landing page */
+.home-about {
+  margin-block-start: var(--space-xl);
+  padding-block-end: var(--space-xl);
+}

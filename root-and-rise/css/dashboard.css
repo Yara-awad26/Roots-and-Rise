@@ -1,0 +1,186 @@
+/* ==========================================================================
+   dashboard.css — dashboard and children pages   Owner: Member 1
+   ========================================================================== */
+
+.dash-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 600px) {
+  .dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .dash-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dash-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.quick-links {
+  display: grid;
+  gap: var(--space-md);
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.quick-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  block-size: 100%;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.quick-link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.quick-link__title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.quick-link__text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Children list */
+.child-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.child-card__name {
+  font-size: var(--font-size-h3);
+}
+
+.child-card__meta {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.child-card__meta div {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.child-card__meta dt {
+  color: var(--color-text-muted);
+}
+
+.child-card__meta dd {
+  margin: 0;
+}
+
+.child-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block-start: auto;
+  padding-block-start: var(--space-sm);
+}
+
+/* Title row of the home page: "أطفالي" + add button */
+.home-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.home-bar__title {
+  margin: 0;
+}
+
+/* Child page */
+.child-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.child-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.child-facts {
+  display: grid;
+  gap: var(--space-sm) var(--space-lg);
+  margin: 0;
+  padding: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 600px) {
+  .child-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .child-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.child-facts dt {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.child-facts dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Vaccines inside the add-child form */
+.vaccine-details {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.vaccine-details__summary {
+  min-block-size: var(--touch-target);
+  padding: var(--space-smd) var(--space-md);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.vaccine-details__body {
+  padding: var(--space-md);
+  padding-block-start: 0;
+}

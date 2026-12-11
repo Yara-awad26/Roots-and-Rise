@@ -1,0 +1,307 @@
+/* ==========================================================================
+   base.css — reset, typography, page layout helpers
+   --------------------------------------------------------------------------
+   Owner: Member 1 only. Loaded after variables.css and before components.css.
+   Rules for this project:
+     - Arabic / RTL: use LOGICAL properties only (margin-inline-start,
+       padding-inline, inline-size, text-align: start ...), never left/right.
+     - No colours, font sizes or spacing values written directly: use var().
+     - No !important.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Smooth anchor scrolling, but only for people who have not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  /* Flex column so the footer sticks to the bottom on short pages */
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img,
+picture,
+video {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+svg {
+  max-inline-size: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* body [hidden] has higher specificity than any single class,
+   so the hidden attribute always wins over display: flex etc. */
+body [hidden] {
+  display: none;
+}
+
+
+/* ==========================================================================
+   2. Typography
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+h3 { font-size: var(--font-size-h3); }
+h4 { font-size: var(--font-size-h4); }
+
+p {
+  text-wrap: pretty;
+}
+
+small {
+  font-size: var(--font-size-xs);
+}
+
+strong,
+b {
+  font-weight: var(--font-weight-bold);
+}
+
+ul,
+ol {
+  padding-inline-start: var(--space-lg);
+}
+
+hr {
+  border: 0;
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+/* Links.
+   :where() gives these rules zero specificity, so any class
+   (.btn, .navbar__link, ...) can restyle a link without a fight. */
+:where(a) {
+  color: var(--color-primary-strong);
+  text-underline-offset: 0.2em;
+}
+
+:where(a:hover) {
+  color: var(--color-primary-strong-hover);
+}
+
+::selection {
+  background-color: var(--color-primary-tint);
+  color: var(--color-text);
+}
+
+/* Keyboard focus: visible on everything that can be focused */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+
+/* ==========================================================================
+   3. Accessibility helpers
+   ========================================================================== */
+
+/* Visible only to screen readers */
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Skip to content" link: appears at the top when it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-md);
+  inset-block-start: var(--space-sm);
+  z-index: var(--z-skip-link);
+  padding-block: var(--space-sm);
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-strong);
+  color: var(--color-on-primary-strong);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   4. Layout helpers
+   ========================================================================== */
+
+/* Centered content column */
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.container--narrow {
+  max-inline-size: var(--container-narrow);
+}
+
+/* Vertical page sections */
+.section {
+  padding-block: var(--space-xl);
+}
+
+@media (min-width: 992px) {
+  .section {
+    padding-block: var(--space-2xl);
+  }
+}
+
+/* A white band between cream sections */
+.section--surface {
+  background-color: var(--color-surface);
+  border-block: var(--border-width) solid var(--color-border);
+}
+
+/* Page title block: h1 + short intro */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-block-end: var(--space-lg);
+}
+
+.lead {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+/* Vertical rhythm: space between direct children.
+   Change the gap with --stack-gap, e.g. style it from your page CSS. */
+.stack > * + * {
+  margin-block-start: var(--stack-gap, var(--space-md));
+}
+
+/* Horizontal row that wraps on small screens */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-smd);
+}
+
+/* Responsive grid. Mobile: 1 column. Tablet: 2. Desktop: 3 (or 4). */
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 600px) {
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* As many columns as fit, each at least 16rem wide (good for card lists) */
+.grid--auto {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+/* Text helpers */
+.text-muted  { color: var(--color-text-muted); }
+.text-center { text-align: center; }
+.text-small  { font-size: var(--font-size-sm); }
+
+
+/* ==========================================================================
+   5. Print
+   Navbar and footer are hidden in components.css.
+   Add class="no-print" to anything else that should not be printed.
+   ========================================================================== */
+@media print {
+  body {
+    display: block;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  /* body .no-print is more specific than a single class like .btn */
+  body .no-print {
+    display: none;
+  }
+}

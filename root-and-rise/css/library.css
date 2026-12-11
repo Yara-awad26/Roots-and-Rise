@@ -1,0 +1,195 @@
+/* ==========================================================================
+   library.css — article library, article page, saved   Owner: Member 2
+   ========================================================================== */
+
+/* Search and filters */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-block-end: var(--space-lg);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filters__legend {
+  padding: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.filters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-block-end: var(--space-md);
+}
+
+/* Article card */
+.article-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.article-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.article-card__title {
+  font-size: var(--font-size-h4);
+}
+
+.article-card__title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.article-card__title a:hover {
+  color: var(--color-primary-strong);
+  text-decoration: underline;
+}
+
+.article-card__summary {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.article-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-block-start: auto;
+  padding-block-start: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Article page */
+.article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.article__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  font-size: var(--font-size-lg);
+}
+
+.article__body h2 {
+  margin-block-start: var(--space-md);
+  font-size: var(--font-size-h3);
+}
+
+.article__body ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-inline-start: var(--space-lg);
+}
+
+.sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-inline-start: var(--space-lg);
+  font-size: var(--font-size-sm);
+}
+
+/* Search box with a Filter button next to it */
+.search-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.search-row__field {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.search-row {
+  position: relative;
+}
+
+/* On small screens the panel is as wide as the search row. From 600px it hangs under the button. */
+.filter-menu {
+  position: static;
+}
+
+.filter-menu__button {
+  gap: var(--space-xs);
+  list-style: none;
+  cursor: pointer;
+}
+
+.filter-menu__button::-webkit-details-marker {
+  display: none;
+}
+
+.filter-menu__panel {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + var(--space-xs));
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  inset-inline-start: 0;
+  inline-size: auto;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-medium);
+}
+
+.filter-menu__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 600px) {
+  .filter-menu {
+    position: relative;
+  }
+
+  .filter-menu__panel {
+    inset-inline-start: auto;
+    inline-size: min(22rem, calc(100vw - 2 * var(--container-padding)));
+  }
+}

@@ -1,0 +1,59 @@
+/* ==========================================================================
+   mother.css — the mother section ("صحتك")   Owner: Member 3
+   Pages: health, pregnancy, postpartum, hospital-bag.
+   Uses only the design tokens from variables.css.
+   ========================================================================== */
+
+.mother-card {
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.mother-edit {
+  margin-block-start: var(--space-sm);
+}
+
+.mother-edit > summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: var(--color-primary-strong);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.mother-edit[open] > summary {
+  margin-block-end: var(--space-sm);
+}
+
+/* Appointments the mother recorded */
+.checkup-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.checkup > div {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.checkup--past {
+  background-color: var(--color-bg);
+}

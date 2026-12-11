@@ -1,0 +1,40 @@
+/* ==========================================================================
+   auth.css — login and register pages   Owner: Member 1
+   ========================================================================== */
+
+.auth {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-xl);
+}
+
+.auth__card {
+  inline-size: min(100%, 30rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.auth__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.auth__logo {
+  block-size: 3.5rem;
+  inline-size: auto;
+}
+
+.auth__foot {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

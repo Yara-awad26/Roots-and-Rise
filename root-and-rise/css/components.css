@@ -1,0 +1,1076 @@
+/* ==========================================================================
+   components.css — shared UI components
+   --------------------------------------------------------------------------
+   Owner: Member 1 only. Loaded after base.css, before each page's own CSS.
+   Naming: BEM  (.block, .block__element, .block--modifier).
+   Same rules as base.css: logical properties only, tokens only, no !important.
+
+   Contents
+     1. Buttons        .btn
+     2. Cards          .card
+     3. Forms          .form-*
+     4. Alerts         .alert
+     5. Badges         .badge
+     6. Chips          .chip
+     7. Empty state    .empty-state
+     8. Disclaimer     .disclaimer
+     9. Widget         .widget
+    10. Table          .table-wrap / .table
+    11. Progress       .progress
+    12. Breadcrumb     .breadcrumb
+    13. Navbar         .navbar
+    14. Footer         .footer
+
+   NOT in this file (each owner builds hers,):
+     .article-card (Member 2)   .guidance-card (Member 3)   .child-card (Member 1)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Buttons
+   Works on <button> and on <a class="btn">.
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-block-size: var(--touch-target);
+  padding-block: var(--space-sm);
+  padding-inline: var(--space-lg);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Variants */
+.btn--primary {
+  background-color: var(--color-primary-strong);
+  color: var(--color-on-primary-strong);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-strong-hover);
+  color: var(--color-on-primary-strong);
+}
+
+.btn--secondary {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-tint-text);
+}
+
+.btn--secondary:hover {
+  border-color: var(--color-primary-strong);
+  color: var(--color-primary-tint-text);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--color-primary-strong);
+  color: var(--color-primary-strong);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-strong-hover);
+}
+
+.btn--danger {
+  background-color: var(--color-danger);
+  color: var(--color-on-primary-strong);
+}
+
+.btn--danger:hover {
+  background-color: var(--color-danger-hover);
+  color: var(--color-on-primary-strong);
+}
+
+/* Sizes and width */
+.btn--sm {
+  padding-inline: var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.btn--lg {
+  min-block-size: var(--control-height);
+  padding-inline: var(--space-xl);
+  font-size: var(--font-size-lg);
+}
+
+.btn--block {
+  inline-size: 100%;
+}
+
+/* Disabled (also works for links: add aria-disabled="true") */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background-color: var(--color-disabled-bg);
+  border-color: transparent;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   2. Cards
+   Generic card. Specific cards (.article-card ...) are built by their owners.
+   ========================================================================== */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-smd);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.card__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.card__text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Pushed to the bottom so cards in a row line up */
+.card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-block-start: auto;
+  padding-block-start: var(--space-sm);
+}
+
+/* Clickable card: lifts slightly on hover */
+.card--interactive {
+  transition:
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.card--interactive:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+
+/* ==========================================================================
+   3. Forms
+   Pattern:
+     <div class="form-group">
+       <label class="form-label" for="email">البريد الإلكتروني</label>
+       <input class="form-input" id="email" name="email" type="email">
+       <p class="form-hint" id="email-hint">...</p>
+       <p class="form-error" id="email-error">...</p>
+     </div>
+   ========================================================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Several groups side by side on wide screens, stacked on mobile */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.form-row > .form-group {
+  flex: 1 1 12rem;
+}
+
+.form-label,
+.form-legend {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Required marker: add this class to the label */
+.form-label--required::after {
+  content: " *";
+  color: var(--color-danger-text);
+}
+
+.form-fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  inline-size: 100%;
+  min-block-size: var(--control-height);
+  padding-block: var(--space-sm);
+  padding-inline: var(--space-md);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast);
+}
+
+.form-input:hover,
+.form-select:hover,
+.form-textarea:hover {
+  border-color: var(--color-secondary);
+}
+
+.form-input:focus-visible,
+.form-select:focus-visible,
+.form-textarea:focus-visible {
+  border-color: var(--color-primary-strong);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.form-textarea {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+
+.form-input:disabled,
+.form-select:disabled,
+.form-textarea:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Error state: add aria-invalid="true" to the field (or .form-input--error) */
+.form-input[aria-invalid="true"],
+.form-select[aria-invalid="true"],
+.form-textarea[aria-invalid="true"],
+.form-input--error {
+  border-color: var(--color-danger);
+  border-width: var(--border-width-strong);
+}
+
+.form-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-danger-text);
+}
+
+/* Checkbox / radio with its label. The whole row is tappable. */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-smd);
+  min-block-size: var(--touch-target);
+  cursor: pointer;
+}
+
+.form-check input {
+  flex: none;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  margin: 0;
+  accent-color: var(--color-primary-strong);
+  cursor: pointer;
+}
+
+
+/* ==========================================================================
+   4. Alerts
+   Use role="alert" for danger / warning (read out immediately),
+   and role="status" for success / info.
+   ========================================================================== */
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block: var(--space-smd);
+  padding-inline: var(--space-md);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.alert__title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.alert--success {
+  background-color: var(--color-support-tint);
+  border-color: var(--color-support);
+  color: var(--color-support-tint-text);
+}
+
+.alert--warning {
+  background-color: var(--color-accent-tint);
+  border-color: var(--color-accent);
+  color: var(--color-accent-tint-text);
+}
+
+.alert--danger {
+  background-color: var(--color-danger-bg);
+  border-color: var(--color-danger);
+  color: var(--color-danger-text);
+}
+
+.alert--info {
+  background-color: var(--color-secondary-tint);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary-tint-text);
+}
+
+
+/* ==========================================================================
+   5. Badges
+   Agreed colour for each content category (keep it consistent everywhere):
+     behavior    -> .badge--rose        physical    -> .badge--champagne
+     emotional   -> .badge--sage        development -> .badge--mauve
+   Age groups and content types use the default (neutral) badge.
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--space-2xs);
+  padding-inline: var(--space-smd);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-neutral-tint);
+  color: var(--color-neutral-tint-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-base);
+  white-space: nowrap;
+}
+
+.badge--rose {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-tint-text);
+}
+
+.badge--sage {
+  background-color: var(--color-support-tint);
+  color: var(--color-support-tint-text);
+}
+
+.badge--champagne {
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent-tint-text);
+}
+
+.badge--mauve {
+  background-color: var(--color-secondary-tint);
+  color: var(--color-secondary-tint-text);
+}
+
+.badge--danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+
+/* ==========================================================================
+   6. Chips
+   A tappable pill: picking a child, a situation or an age filter.
+   Selected state: add class .chip--active, or aria-pressed="true",
+   or aria-current="true".
+   ========================================================================== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.chip:hover {
+  background-color: var(--color-primary-tint);
+  border-color: var(--color-primary-strong);
+  color: var(--color-text);
+}
+
+.chip--active,
+.chip[aria-pressed="true"],
+.chip[aria-current="true"] {
+  background-color: var(--color-primary-strong);
+  border-color: var(--color-primary-strong);
+  color: var(--color-on-primary-strong);
+  font-weight: var(--font-weight-bold);
+}
+
+.chip--active:hover,
+.chip[aria-pressed="true"]:hover,
+.chip[aria-current="true"]:hover {
+  background-color: var(--color-primary-strong-hover);
+  color: var(--color-on-primary-strong);
+}
+
+
+/* ==========================================================================
+   7. Empty state
+   Shown whenever a list has nothing in it (no children, no saved articles,
+   no search results, no measurements ...).
+   ========================================================================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-smd);
+  padding-block: var(--space-xl);
+  padding-inline: var(--space-lg);
+  border: var(--border-width-strong) dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.empty-state__icon {
+  inline-size: 3rem;
+  block-size: 3rem;
+  fill: none;
+  stroke: var(--color-support-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.empty-state__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.empty-state__text {
+  max-inline-size: 32rem;
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   8. Disclaimer
+   The safety notice. Do not copy its text by hand:
+   use  include __DIR__ . '/../includes/disclaimer.php';
+   ========================================================================== */
+.disclaimer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block: var(--space-smd);
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent-tint-text);
+  font-size: var(--font-size-sm);
+}
+
+.disclaimer__title {
+  font-weight: var(--font-weight-bold);
+}
+
+.disclaimer__text {
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   9. Widget
+   An independent block inside the dashboard. Each member builds the
+   widgets for her own feature and hands them to Member 1.
+   ========================================================================== */
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.widget__eyebrow {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.widget__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.widget__text {
+  font-size: var(--font-size-sm);
+}
+
+.widget__footer {
+  margin-block-start: auto;
+  padding-block-start: var(--space-sm);
+}
+
+/* Tinted widgets */
+.widget--sage {
+  background-color: var(--color-support-tint);
+  border-color: transparent;
+  color: var(--color-support-tint-text);
+}
+
+.widget--champagne {
+  background-color: var(--color-accent-tint);
+  border-color: transparent;
+  color: var(--color-accent-tint-text);
+}
+
+.widget--rose {
+  background-color: var(--color-primary-tint);
+  border-color: transparent;
+  color: var(--color-primary-tint-text);
+}
+
+.widget--sage .widget__title,
+.widget--champagne .widget__title,
+.widget--rose .widget__title {
+  color: inherit;
+}
+
+
+/* ==========================================================================
+   10. Table
+   Wrap every table in .table-wrap so wide tables scroll sideways on a phone.
+   Give the wrapper tabindex="0", role="region" and an aria-label.
+   ========================================================================== */
+.table-wrap {
+  position: relative;
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.table th,
+.table td {
+  padding-block: var(--space-smd);
+  padding-inline: var(--space-md);
+  border-block-end: var(--border-width) solid var(--color-border);
+  text-align: start;
+}
+
+.table th {
+  background-color: var(--color-bg);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+
+/* ==========================================================================
+   11. Progress
+   Use the native element:  <progress class="progress" value="3" max="8">
+   ========================================================================== */
+.progress {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: 0.625rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-neutral-tint);
+  overflow: hidden;
+}
+
+.progress::-webkit-progress-bar {
+  background-color: var(--color-neutral-tint);
+}
+
+.progress::-webkit-progress-value {
+  background-color: var(--color-support-strong);
+  border-radius: var(--radius-pill);
+}
+
+.progress::-moz-progress-bar {
+  background-color: var(--color-support-strong);
+  border-radius: var(--radius-pill);
+}
+
+
+/* ==========================================================================
+   12. Breadcrumb
+   <nav class="breadcrumb" aria-label="مسار الصفحة"><ol class="breadcrumb__list">
+     <li><a href="...">لوحتي</a></li>
+     <li aria-current="page">متابعة النمو</li>
+   </ol></nav>
+   ========================================================================== */
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* The mark is mirrored automatically in right-to-left text */
+.breadcrumb__list li + li::before {
+  content: "\203A";
+  margin-inline-end: var(--space-sm);
+}
+
+.breadcrumb__list a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--touch-target);
+  min-inline-size: var(--touch-target);
+}
+
+.breadcrumb__list [aria-current="page"] {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+
+/* ==========================================================================
+   13. Navbar  (markup: includes/navbar.php)
+   Mobile: logo + hamburger button, menu opens below the bar.
+   Desktop (992px+): everything in one row.
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-navbar);
+  background-color: var(--color-bg);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-block-size: var(--navbar-height);
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-block-size: var(--touch-target);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+
+.navbar__brand:hover {
+  color: var(--color-text);
+}
+
+/* The logo mark (img/logo-mark.png). alt is empty because the brand name is written next to it. */
+.navbar__logo {
+  flex: none;
+  inline-size: auto;
+  block-size: 2.5rem;
+}
+
+/* Hamburger button (mobile only) */
+.navbar__toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3125rem;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: 0;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.navbar__toggle-bar {
+  display: block;
+  inline-size: 1.25rem;
+  block-size: var(--border-width-strong);
+  background-color: var(--color-text);
+  border-radius: var(--radius-pill);
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
+}
+
+/* Turns into an X while the menu is open */
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(1) {
+  transform: translateY(0.4375rem) rotate(45deg);
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(3) {
+  transform: translateY(-0.4375rem) rotate(-45deg);
+}
+
+/* The menu: hidden on mobile until the button opens it */
+.navbar__menu {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-block-size: calc(100vh - var(--navbar-height));
+  max-block-size: calc(100dvh - var(--navbar-height));
+  overflow-y: auto;
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border-block-end: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-medium);
+}
+
+.navbar__menu.is-open {
+  display: flex;
+}
+
+.navbar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+.navbar__link:hover {
+  background-color: var(--color-primary-tint);
+  color: var(--color-text);
+}
+
+.navbar__link[aria-current="page"] {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-tint-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.navbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 992px) {
+  .navbar__toggle {
+    display: none;
+  }
+
+  .navbar__menu {
+    display: flex;
+    position: static;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    max-block-size: none;
+    overflow-y: visible;
+    padding: 0;
+    margin-inline-start: var(--space-lg);
+    background-color: transparent;
+    border-block-end: 0;
+    box-shadow: none;
+  }
+
+  .navbar__list {
+    flex-direction: row;
+  }
+}
+
+
+/* Visitor landing page: no menu links, only the login / register buttons */
+.navbar__menu.navbar__menu--minimal {
+  display: flex;
+  position: static;
+  flex: 1;
+  flex-direction: row;
+  justify-content: flex-end;
+  max-block-size: none;
+  overflow-y: visible;
+  padding: 0;
+  background-color: transparent;
+  border-block-end: 0;
+  box-shadow: none;
+}
+
+.navbar__menu--minimal .navbar__actions {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 599px) {
+  .navbar__menu--minimal .btn {
+    padding-inline: var(--space-smd);
+    font-size: var(--font-size-sm);
+  }
+}
+
+
+/* ==========================================================================
+   14. Footer  (markup: includes/footer.php)
+   ========================================================================== */
+.footer {
+  margin-block-start: var(--space-2xl);
+  padding-block: var(--space-xl) var(--space-lg);
+  background-color: var(--color-text);
+  color: var(--color-footer-text);
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 600px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .footer__grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.footer__brand {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.03em;
+}
+
+.footer__tagline {
+  margin-block-start: var(--space-xs);
+  color: var(--color-footer-muted);
+}
+
+.footer__title {
+  margin-block-end: var(--space-sm);
+  color: var(--color-footer-text);
+  font-size: var(--font-size-base);
+}
+
+.footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: var(--color-footer-text);
+  text-decoration: none;
+}
+
+.footer__link:hover {
+  color: var(--color-footer-text);
+  text-decoration: underline;
+}
+
+.footer :focus-visible {
+  outline-color: var(--color-footer-text);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+  margin-block-start: var(--space-lg);
+  padding-block-start: var(--space-md);
+  border-block-start: var(--border-width) solid var(--color-footer-border);
+  color: var(--color-footer-muted);
+  font-size: var(--font-size-sm);
+}
+
+
+/* ==========================================================================
+   Print: the page itself is printed, not the site chrome
+   ========================================================================== */
+@media print {
+  .navbar,
+  .footer,
+  .skip-link {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   16. Child picker (shared by every page that works on one child)
+   Markup: includes/child-picker.php   Chips are links: ?child=ID
+   ========================================================================== */
+.child-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.child-picker__field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.child-picker__select {
+  inline-size: auto;
+  min-inline-size: 10rem;
+}
+
+.child-picker__age {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+
+/* ==========================================================================
+   17. Stat (small label + big value) and checklist
+   ========================================================================== */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.stat__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.stat__value {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+
+/* ==========================================================================
+   18. Link blocks
+   Links that stand on their own line (card titles, source lists, footer-like
+   links) get the 44px touch target. Links inside a sentence are left alone.
+   ========================================================================== */
+.link-block,
+.article-card__title a,
+.sources a,
+.about-list a,
+.link-list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+}
+
+/* ---------- Added with the PHP backend ---------- */
+
+/* A form that sits inside a row of buttons (delete, save) */
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
+.navbar__logout {
+  display: inline;
+  margin: 0;
+}
+
+/* YouTube video (iframe) with a 16:9 box that scales on every screen */
+.video {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--color-text);
+  border-radius: var(--radius-md);
+}
+
+.video__frame {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}

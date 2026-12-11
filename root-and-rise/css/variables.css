@@ -1,0 +1,167 @@
+/* ==========================================================================
+   variables.css — ROOT & RISE design tokens
+   --------------------------------------------------------------------------
+   Owner: Member 1 only (ask her before changing anything here).
+
+   THE RULE: colours, fonts, font sizes, spacing, radii and shadows are
+   defined HERE and nowhere else. Every other CSS file uses var(--token).
+
+   Note: CSS variables cannot be used inside @media conditions, so the
+   agreed breakpoints are written literally in every file:
+       Mobile  : default (below 600px)
+       Tablet  : @media (min-width: 600px)
+       Desktop : @media (min-width: 992px)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------
+     1. Official brand palette
+     ------------------------------------------------------------------ */
+  --color-primary:   #9A5060; /* Dusty Rose: primary brand colour        */
+  --color-secondary: #7A4A5A; /* Muted Mauve: secondary brand colour     */
+  --color-support:   #7F9B71; /* Soft Sage: supporting colour            */
+  --color-bg:        #FAF6F1; /* Warm Cream: main page background        */
+  --color-text:      #3A2B30; /* Deep Plum Brown: typography             */
+  --color-accent:    #D7B889; /* Muted Champagne: accent                 */
+
+  /* ------------------------------------------------------------------
+     2. Derived colours
+     Dusty Rose (#9A5060) has 5.7:1 contrast with white, so it is safe for
+     buttons and links. These tokens exist so the meaning stays clear
+     ("strong" = used for text/buttons) and can be changed in one place.
+     ------------------------------------------------------------------ */
+  --color-primary-strong:       #9A5060; /* buttons, links, active states */
+  --color-primary-strong-hover: #7A4A5A;
+  --color-on-primary-strong:    #FFFFFF; /* text on --color-primary-strong */
+  --color-support-strong:       #5C7551; /* progress bars, success marks   */
+
+  /* Soft tints (backgrounds for badges, alerts, widgets) + their text */
+  --color-primary-tint:        #F4E6E7;
+  --color-primary-tint-text:   #6E3A44;
+  --color-secondary-tint:      #F1EAED;
+  --color-secondary-tint-text: #4F3F47;
+  --color-support-tint:        #E9EEE5;
+  --color-support-tint-text:   #3F4A38;
+  --color-accent-tint:         #F3EBDC;
+  --color-accent-tint-text:    #4A3B20;
+  --color-neutral-tint:        #EFE9E6;
+  --color-neutral-tint-text:   #5E5056;
+
+  /* Neutrals */
+  --color-surface:       #FFFFFF; /* cards, inputs                        */
+  --color-border:        #E8DED8; /* hairlines and card borders           */
+  --color-border-strong: #CDBFC2; /* input borders                        */
+  --color-text-muted:    #6E5E64; /* secondary text (5.6:1 on cream)      */
+  --color-disabled-bg:   #F0EBE8;
+
+  /* Feedback (errors, red flags, emergency) */
+  --color-danger:        #A64B4B;
+  --color-danger-hover:  #8F3E3E;
+  --color-danger-bg:     #F7E4E1;
+  --color-danger-text:   #7A2E2E;
+
+  /* Focus ring (keyboard users) */
+  --color-focus: var(--color-primary-strong);
+
+  /* Footer (dark plum background) */
+  --color-footer-text:   #F4ECE8;
+  --color-footer-muted:  #D9C9CC;
+  --color-footer-border: rgba(250, 246, 241, 0.22);
+
+  /* ------------------------------------------------------------------
+     3. Typography
+     Cairo for headings, Tajawal for body text (both support Arabic).
+     They are loaded from Google Fonts in includes/head.php.
+     ------------------------------------------------------------------ */
+  --font-heading: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-body:    "Tajawal", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-mono:    ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --font-size-xs:   0.8125rem;  /* 13px: small labels, badges     */
+  --font-size-sm:   0.9375rem;  /* 15px: secondary text           */
+  --font-size-base: 1.0625rem;  /* 17px: body text                */
+  --font-size-lg:   1.25rem;    /* 20px: card titles, lead text   */
+  --font-size-h1:   clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  --font-size-h2:   clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --font-size-h3:   1.375rem;
+  --font-size-h4:   1.125rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+  --font-weight-bold:    700;
+
+  --line-height-tight: 1.35;
+  --line-height-base:  1.7;
+
+  /* ------------------------------------------------------------------
+     4. Spacing scale
+     ------------------------------------------------------------------ */
+  --space-2xs: 0.125rem;  /*  2px */
+  --space-xs:  0.25rem;   /*  4px */
+  --space-sm:  0.5rem;    /*  8px */
+  --space-smd: 0.75rem;   /* 12px: between sm and md */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2.5rem;    /* 40px */
+  --space-2xl: 4rem;      /* 64px */
+
+  /* ------------------------------------------------------------------
+     5. Shape, borders and shadows
+     ------------------------------------------------------------------ */
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   28px;
+  --radius-pill: 999px;
+
+  --border-width:        1px;
+  --border-width-strong: 2px;
+
+  --shadow-soft:   0 4px 16px rgba(73, 59, 64, 0.08);
+  --shadow-medium: 0 8px 24px rgba(73, 59, 64, 0.12);
+
+  --focus-ring:   3px solid var(--color-focus);
+  --focus-offset: 2px;
+
+  /* ------------------------------------------------------------------
+     6. Layout and sizes
+     ------------------------------------------------------------------ */
+  --container-max:     70rem;  /* 1120px */
+  --container-narrow:  48rem;  /*  768px: forms, articles */
+  --container-padding: var(--space-md);
+  --navbar-height:     4rem;
+
+  --touch-target:   2.75rem;   /* 44px: minimum size for anything tappable */
+  --control-height: 3rem;      /* 48px: inputs and selects                 */
+
+  /* ------------------------------------------------------------------
+     7. Motion and stacking
+     ------------------------------------------------------------------ */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+
+  --z-navbar:    100;
+  --z-skip-link: 200;
+}
+
+/* Tablet and up */
+@media (min-width: 600px) {
+  :root {
+    --container-padding: var(--space-lg);
+  }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  :root {
+    --navbar-height: 4.5rem;
+  }
+}
+
+/* Users who ask their device for less motion: switch animations off
+   by zeroing the durations (no !important needed). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0s;
+    --transition-base: 0s;
+  }
+}

@@ -1,0 +1,107 @@
+/* ==========================================================================
+   report.css — medical report   Owner: Member 3
+   The "sheet" is what the mother prints and takes to the doctor.
+   ========================================================================== */
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.sheet__title {
+  font-size: var(--font-size-h2);
+}
+
+.sheet__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.sheet__heading {
+  padding-block-end: var(--space-2xs);
+  border-block-end: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-h4);
+}
+
+.sheet__facts {
+  display: grid;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 600px) {
+  .sheet__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sheet__facts dt {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.sheet__facts dd {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.sheet__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-inline-start: var(--space-lg);
+}
+
+.sheet__note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.edit-layout {
+  display: grid;
+  gap: var(--space-xl);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 992px) {
+  .edit-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.bring-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+@media print {
+  .sheet {
+    padding: 0;
+    border: 0;
+  }
+
+  .edit-layout {
+    display: block;
+  }
+}

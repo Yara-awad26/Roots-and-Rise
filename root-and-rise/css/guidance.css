@@ -1,0 +1,139 @@
+/* ==========================================================================
+   guidance.css — situation picker and guidance details   Owner: Member 3
+   ========================================================================== */
+
+/* Situation picker */
+.situation-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.situation-card__title {
+  font-size: var(--font-size-h3);
+}
+
+.situation-card__text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.situation-card__footer {
+  margin-block-start: auto;
+  padding-block-start: var(--space-sm);
+}
+
+/* Guidance details */
+.guidance-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 992px) {
+  .guidance-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.guidance-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.guidance-card--normal {
+  background-color: var(--color-support-tint);
+  border-color: transparent;
+  color: var(--color-support-tint-text);
+}
+
+.guidance-card--do {
+  background-color: var(--color-accent-tint);
+  border-color: transparent;
+  color: var(--color-accent-tint-text);
+}
+
+.guidance-card--avoid {
+  background-color: var(--color-primary-tint);
+  border-color: transparent;
+  color: var(--color-primary-tint-text);
+}
+
+.guidance-card__title {
+  font-size: var(--font-size-h4);
+  color: inherit;
+}
+
+.guidance-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-inline-start: var(--space-lg);
+}
+
+/* Warning signs: two lists (emergency / see a doctor) */
+.signs-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 992px) {
+  .signs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.signs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: var(--border-width-strong) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.signs--emergency {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.signs--doctor {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent-tint-text);
+}
+
+.signs__title {
+  font-size: var(--font-size-h4);
+  color: inherit;
+}
+
+.signs__text {
+  font-weight: var(--font-weight-medium);
+}
+
+.signs__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-inline-start: var(--space-lg);
+}
+
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-inline-start: var(--space-lg);
+}
