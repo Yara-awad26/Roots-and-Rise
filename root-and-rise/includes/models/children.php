@@ -1,8 +1,4 @@
 <?php
-/**
- * models/children.php: a user's children. Owner: Member 1.
- * Every lookup also checks user_id, so a user can never open another user's child.
- */
 
 const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 

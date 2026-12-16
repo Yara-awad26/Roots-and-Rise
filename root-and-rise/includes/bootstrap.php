@@ -1,20 +1,4 @@
 <?php
-/**
- * includes/bootstrap.php
- * --------------------------------------------------------------------------
- * The FIRST file every page includes (before any HTML is printed).
- * It starts the session, connects helpers and models, and applies the page
- * guard that the page asks for with $access:
- *
- *   'any'   everybody (default)
- *   'user'  logged-in users only (visitors are sent to the login page)
- *   'guest' visitors only (logged-in users are sent to their home page)
- *
- * Needs (set by the page before including this file):
- *   $base    '' for index.php, '../' for files inside /pages
- *   $access  optional, see above
- * Owner: Member 1.
- */
 
 date_default_timezone_set('Africa/Cairo');
 mb_internal_encoding('UTF-8');

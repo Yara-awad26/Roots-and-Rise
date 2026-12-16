@@ -1,6 +1,4 @@
 <?php
-// Home page of a logged-in user: the list of their children. Owner: Member 1.
-// "عرض لوحة الطفل" opens pages/child.php?id=...
 $base   = '../';
 $access = 'user';
 require __DIR__ . '/../includes/bootstrap.php';
@@ -45,7 +43,7 @@ include __DIR__ . '/../includes/navbar.php';
     <?php if (count($children) === 0): ?>
       <div class="empty-state">
         <p class="empty-state__title">لم تُضيفي أي طفل بعد</p>
-        <p class="empty-state__text">أضيفي طفلك الأول لتبدئي المتابعة. وإن كنتِ حاملًا فتجدين ما يفيدك في قسم «صحتك».</p>
+        <p class="empty-state__text">أضيفي طفلك الأول لتبدئي المتابعة.</p>
         <a class="btn btn--primary" href="child-form.php">إضافة طفل</a>
       </div>
     <?php else: ?>

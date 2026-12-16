@@ -1,10 +1,4 @@
 <?php
-/**
- * includes/auth.php
- * --------------------------------------------------------------------------
- * Login state (PHP session), CSRF protection and one-time messages.
- * Owner: Member 1.
- */
 
 function auth_start_session(): void
 {

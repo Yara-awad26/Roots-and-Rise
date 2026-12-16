@@ -1,8 +1,4 @@
 <?php
-/**
- * models/reports.php: the medical report the parent prepares. Owner: Member 3.
- * It is written by the parent and is NOT an official medical record.
- */
 
 function report_get(int $childId): array
 {

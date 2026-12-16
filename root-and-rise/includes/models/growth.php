@@ -1,8 +1,4 @@
 <?php
-/**
- * models/growth.php: growth measurements. Owner: Member 3.
- * Numbers only: the site never says whether a measurement is good or bad.
- */
 
 function growth_list(int $childId): array
 {

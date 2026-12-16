@@ -1,18 +1,3 @@
-/* ==========================================================================
-   variables.css — ROOT & RISE design tokens
-   --------------------------------------------------------------------------
-   Owner: Member 1 only (ask her before changing anything here).
-
-   THE RULE: colours, fonts, font sizes, spacing, radii and shadows are
-   defined HERE and nowhere else. Every other CSS file uses var(--token).
-
-   Note: CSS variables cannot be used inside @media conditions, so the
-   agreed breakpoints are written literally in every file:
-       Mobile  : default (below 600px)
-       Tablet  : @media (min-width: 600px)
-       Desktop : @media (min-width: 992px)
-   ========================================================================== */
-
 :root {
   /* ------------------------------------------------------------------
      1. Official brand palette

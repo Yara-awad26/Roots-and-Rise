@@ -1,5 +1,4 @@
 <?php
-// Article library: search + filter dropdown, filtered on the server with ?q=&age=&category=&type=. Owner: Member 2.
 $base = '../';
 require __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../includes/article-card.php';

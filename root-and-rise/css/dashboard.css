@@ -1,7 +1,3 @@
-/* ==========================================================================
-   dashboard.css — dashboard and children pages   Owner: Member 1
-   ========================================================================== */
-
 .dash-grid {
   display: grid;
   gap: var(--space-lg);

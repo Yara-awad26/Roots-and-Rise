@@ -1,6 +1,4 @@
 <?php
-// Guidance details + warning-sign lists for ONE situation and ONE age band,
-// from ?situation=sleep&age=1-6. Rule-based: it never says what the child "has". Owner: Member 3.
 $base = '../';
 require __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../includes/article-card.php';

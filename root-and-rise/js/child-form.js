@@ -1,14 +1,3 @@
-/* ==========================================================================
-   child-form.js — makes the add-child form adapt to the child's age
-   Owner: Member 1.
-   PHP already draws the whole form and checks everything again on save.
-   This script only hides what does not fit the age typed in "تاريخ الميلاد":
-   - groups of vaccines that are older than the child (a 3-month-old cannot
-     have had the 18-month vaccines)
-   - the whole vaccine list for older children (the schedule ends at
-     data-max-months)
-   Hidden fields are still sent, so nothing already recorded is lost.
-   ========================================================================== */
 (function () {
   const birth = document.getElementById('child-birth');
   const fieldset = document.getElementById('vaccine-fieldset');

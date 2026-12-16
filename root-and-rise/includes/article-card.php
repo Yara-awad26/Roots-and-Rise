@@ -1,11 +1,4 @@
 <?php
-/**
- * includes/article-card.php
- * --------------------------------------------------------------------------
- * Functions that print an article card and the save button.
- * Used by the library, the saved list, the child's page and the guidance page.
- * Owner: Member 2.
- */
 
 // The save / saved button. A visitor gets a link to the login page instead.
 // $returnTo is the page to come back to after saving, e.g. "library.php?type=video".

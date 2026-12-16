@@ -1,11 +1,4 @@
 <?php
-/**
- * includes/db.php
- * --------------------------------------------------------------------------
- * One PDO connection for the whole request. Every query in the models uses
- * prepared statements (?), so user input can never change the SQL.
- * Owner: Member 1.
- */
 
 function db(): PDO
 {

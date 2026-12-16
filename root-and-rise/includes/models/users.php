@@ -1,7 +1,4 @@
 <?php
-/**
- * models/users.php: accounts. Owner: Member 1.
- */
 
 function user_find(int $id): ?array
 {

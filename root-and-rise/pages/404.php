@@ -1,5 +1,4 @@
 <?php
-// Page not found. Owner: Member 2.
 $base       = '../';
 require __DIR__ . '/../includes/bootstrap.php';
 $page_title = 'الصفحة غير موجودة';

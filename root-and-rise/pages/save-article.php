@@ -1,5 +1,4 @@
 <?php
-// Saves or un-saves an article for the logged-in user, then goes back. Owner: Member 2.
 $base   = '../';
 $access = 'user';
 require __DIR__ . '/../includes/bootstrap.php';

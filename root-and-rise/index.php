@@ -1,6 +1,4 @@
 <?php
-// Landing page for visitors. Owner: Member 1.
-// A logged-in user who opens this page is sent to pages/dashboard.php (see $access).
 $base           = '';
 $access         = 'guest';
 require __DIR__ . '/includes/bootstrap.php';

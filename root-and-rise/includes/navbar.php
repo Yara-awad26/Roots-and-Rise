@@ -1,28 +1,4 @@
 <?php
-/**
- * includes/navbar.php
- * --------------------------------------------------------------------------
- * The site header: skip link + logo + main menu + login/register buttons.
- * Owner: Member 1 only. Nobody else edits this file.
- *
- * Needs (set by includes/bootstrap.php):
- *   $base          '' for index.php, '../' for files inside /pages
- *   $is_logged_in  true when a user is logged in (PHP session)
- *
- * The page content must start with <main id="main"> so the skip link works.
- */
-
-$base         = $base ?? '';
-$is_logged_in = $is_logged_in ?? false;
-$navbar_minimal = $navbar_minimal ?? false;   // true on the visitor landing page: logo + buttons only
-$current_file = basename($_SERVER['PHP_SELF']);
-
-/*
- * Menu items. 'match' lists every file that should light up this item,
- * so e.g. the guidance page keeps "الإرشاد" highlighted.
- * The "home" item depends on the login state: visitors go to the landing page,
- * logged-in users go to their own home page (pages/dashboard.php).
- */
 $nav_links = [
     [
         'label' => 'الرئيسية',
@@ -44,11 +20,6 @@ $nav_links = [
 ];
 
 if ($is_logged_in) {
-    $nav_links[] = [
-        'label' => 'صحتك',
-        'href'  => 'pages/health.php',
-        'match' => ['health.php', 'pregnancy.php', 'postpartum.php', 'hospital-bag.php'],
-    ];
     $nav_links[] = [
         'label' => 'المحفوظات',
         'href'  => 'pages/saved.php',

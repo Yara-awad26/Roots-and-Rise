@@ -1,7 +1,4 @@
 <?php
-// Growth tracker for one child. Owner: Member 3.
-// Shows NUMBERS ONLY. The page never says whether a measurement is good or bad.
-// It also receives the growth form of the child's page (pages/child.php).
 $base   = '../';
 $access = 'user';
 require __DIR__ . '/../includes/bootstrap.php';

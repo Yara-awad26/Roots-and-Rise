@@ -1,16 +1,4 @@
 <?php
-/**
- * includes/growth-section.php
- * --------------------------------------------------------------------------
- * The growth tracker. Used by pages/growth.php and by the child's page
- * (pages/child.php). Owner: Member 3.
- * Numbers only: the page never says whether a measurement is good or bad.
- *
- * Needs: $child (row), $return_to.
- * Optional: $g_edit (the measurement being edited, or null), $g_values and
- *           $g_errors (after a failed save).
- * Head circumference is only asked for young children (growth_shows_head()).
- */
 $g_edit    = $g_edit ?? null;
 $g_values  = $g_values ?? ($g_edit ? [
     'measured_at' => $g_edit['measured_at'], 'weight_kg' => num($g_edit['weight_kg']),

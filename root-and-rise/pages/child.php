@@ -1,7 +1,4 @@
 <?php
-// One child's page ("لوحة الطفل"): basic data, vaccinations, growth, the health file and
-// suitable articles. Opened as pages/child.php?id=<child id>. Owner: Member 1
-// (the vaccination and growth sections belong to Member 3).
 $base   = '../';
 $access = 'user';
 require __DIR__ . '/../includes/bootstrap.php';

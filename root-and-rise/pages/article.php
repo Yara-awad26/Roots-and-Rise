@@ -1,5 +1,4 @@
 <?php
-// One article or video, chosen by ?id=<slug>. Owner: Member 2.
 $base = '../';
 require __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../includes/article-card.php';

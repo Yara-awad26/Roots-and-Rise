@@ -1,5 +1,4 @@
 <?php
-// Register page. Owner: Member 1.
 $base   = '../';
 $access = 'guest';
 require __DIR__ . '/../includes/bootstrap.php';

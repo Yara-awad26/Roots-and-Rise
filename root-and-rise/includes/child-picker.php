@@ -1,14 +1,4 @@
 <?php
-/**
- * includes/child-picker.php
- * --------------------------------------------------------------------------
- * The "which child?" bar used on every page that works on ONE child
- * (vaccinations, growth, medical report). Each child is a link to the same
- * page with ?child=ID.
- * Owner: Member 1.
- *
- * Needs (set by the page): $children (the user's children) and $child (the selected one).
- */
 $children = $children ?? [];
 $child    = $child ?? null;
 $self     = basename($_SERVER['PHP_SELF']);

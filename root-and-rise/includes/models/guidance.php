@@ -1,9 +1,4 @@
 <?php
-/**
- * models/guidance.php: rule-based guidance by situation and age band.
- * Owner: Member 3.
- * It only shows fixed lists. It never says what the child "has" (no diagnosis, no AI).
- */
 
 function situations_all(): array
 {

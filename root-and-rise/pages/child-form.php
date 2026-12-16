@@ -1,8 +1,4 @@
 <?php
-// Add / edit a child. Owner: Member 1.
-// ?id=2 edits child 2; no id adds a new child.
-// ?pregnancy=ID&birth_date=YYYY-MM-DD comes from the mother's "تمت الولادة" button:
-// the birth date she typed there is already filled in here.
 $base   = '../';
 $access = 'user';
 require __DIR__ . '/../includes/bootstrap.php';
@@ -16,22 +12,11 @@ if ($edit_id && !$existing) {
     redirect('dashboard.php');
 }
 
-// The pregnancy this baby comes from (only for a new child, only if it is active and hers)
-$pregnancy = null;
-$preg_id = (int) (is_post() ? post_str('pregnancy_id') : get_str('pregnancy'));
-if (!$existing && $preg_id) {
-    $found = pregnancy_find($preg_id, $user_id);
-    $pregnancy = ($found && $found['status'] === 'active') ? $found : null;
-}
-
 $values = [
     'name'       => $existing['name'] ?? '',
     'birth_date' => $existing['birth_date'] ?? '',
     'blood_type' => $existing['blood_type'] ?? '',
 ];
-if ($pregnancy && !is_post() && is_valid_date(get_str('birth_date')) && birth_date_error(get_str('birth_date')) === '') {
-    $values['birth_date'] = get_str('birth_date');
-}
 $record = $existing ? vaccine_record((int) $existing['id']) : [];
 $errors = [];
 $vaccine_errors = [];
@@ -66,9 +51,6 @@ if (is_post()) {
             child_update($child_id, $user_id, $values['name'], $values['birth_date'], $blood);
         } else {
             $child_id = child_create($user_id, $values['name'], $values['birth_date'], $blood);
-            if ($pregnancy) {
-                pregnancy_mark_born((int) $pregnancy['id'], $user_id, $values['birth_date'], $child_id);
-            }
         }
         vaccine_record_save($child_id, $new_record);
         flash_set($existing ? 'تم حفظ التعديلات.' : 'تمت إضافة ' . $values['name'] . '.');
@@ -108,13 +90,8 @@ include __DIR__ . '/../includes/navbar.php';
       <p class="lead">نطلب الاسم وتاريخ الميلاد وفصيلة الدم، ويمكنك تسجيل التطعيمات التي حصل عليها الطفل.</p>
     </header>
 
-    <?php if ($pregnancy): ?>
-      <div class="alert alert--info" role="note">مبارك! تاريخ الولادة الذي أدخلتِه في قسم «صحتك» وُضع تلقائيًا في خانة تاريخ الميلاد. أكملي بيانات طفلك واحفظي.</div>
-    <?php endif; ?>
-
     <form class="stack" action="child-form.php<?= $existing ? '?id=' . (int) $existing['id'] : '' ?>" method="post" novalidate>
       <?= csrf_field() ?>
-      <?php if ($pregnancy): ?><input type="hidden" name="pregnancy_id" value="<?= (int) $pregnancy['id'] ?>"><?php endif; ?>
 
       <div class="form-group">
         <label class="form-label form-label--required" for="child-name">اسم الطفل (أو لقبه)</label>

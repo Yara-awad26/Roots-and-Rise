@@ -1,6 +1,4 @@
 <?php
-// Situation picker. Owner: Member 3.
-// The age band comes from ?age=, or from the age of the user's first child, or defaults to 1-6.
 $base = '../';
 require __DIR__ . '/../includes/bootstrap.php';
 

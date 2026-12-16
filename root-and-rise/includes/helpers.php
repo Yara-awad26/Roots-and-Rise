@@ -1,16 +1,4 @@
 <?php
-/**
- * includes/helpers.php
- * --------------------------------------------------------------------------
- * Small shared functions: escaping, redirects, ages and dates.
- * Owner: Member 1.
- */
-
-/**
- * Escape text before printing it into HTML (protects against XSS).
- * Use it for EVERY value that comes from a variable, a form or the database:
- *     <?= e($name) ?>
- */
 function e($value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');

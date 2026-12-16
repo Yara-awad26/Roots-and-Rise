@@ -1,5 +1,4 @@
 <?php
-// Saved articles of the logged-in user. Owner: Member 2.
 $base   = '../';
 $access = 'user';
 require __DIR__ . '/../includes/bootstrap.php';

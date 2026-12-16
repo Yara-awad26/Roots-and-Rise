@@ -1,6 +1,4 @@
 <?php
-// Vaccination tracker for one child. Owner: Member 3.
-// It also receives the vaccine form of the child's page (pages/child.php).
 $base   = '../';
 $access = 'user';
 require __DIR__ . '/../includes/bootstrap.php';

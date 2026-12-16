@@ -1,16 +1,4 @@
 /* ==========================================================================
-   base.css — reset, typography, page layout helpers
-   --------------------------------------------------------------------------
-   Owner: Member 1 only. Loaded after variables.css and before components.css.
-   Rules for this project:
-     - Arabic / RTL: use LOGICAL properties only (margin-inline-start,
-       padding-inline, inline-size, text-align: start ...), never left/right.
-     - No colours, font sizes or spacing values written directly: use var().
-     - No !important.
-   ========================================================================== */
-
-
-/* ==========================================================================
    1. Reset
    ========================================================================== */
 *,

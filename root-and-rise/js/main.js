@@ -1,10 +1,3 @@
-/* ==========================================================================
-   main.js — behaviour shared by every page
-   Owner: Member 1 only.
-   Loaded with "defer" by includes/footer.php, so the page is already
-   built when this runs. Page-specific scripts load after it.
-   ========================================================================== */
-
 /* ---------- 1. Navbar: open / close the mobile menu ---------- */
 function initNavbar() {
   const toggle = document.querySelector('.navbar__toggle');

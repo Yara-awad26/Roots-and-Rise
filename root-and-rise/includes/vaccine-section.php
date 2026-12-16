@@ -1,16 +1,4 @@
 <?php
-/**
- * includes/vaccine-section.php
- * --------------------------------------------------------------------------
- * The vaccination tracker. Used by pages/vaccinations.php and by the child's
- * page (pages/child.php). Owner: Member 3.
- *
- * Needs: $child (row), $return_to (page to open after saving, or '').
- * Optional (only after a failed save): $vaccine_errors (vaccine_id => message),
- *                                      $vaccine_posted (vaccine_id => date typed).
- * The list adapts to the child's age: for an older child only the vaccines the
- * parent recorded are listed (see vaccine_rows() in models/vaccines.php).
- */
 $vaccine_errors = $vaccine_errors ?? [];
 $vaccine_posted = $vaccine_posted ?? null;
 $return_to      = $return_to ?? '';

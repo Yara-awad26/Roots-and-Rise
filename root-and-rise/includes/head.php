@@ -1,23 +1,4 @@
 <?php
-/**
- * includes/head.php
- * --------------------------------------------------------------------------
- * Opens the HTML document: <!DOCTYPE>, <html>, <head> ... </head>, <body>.
- * It is closed by includes/footer.php (</body></html>).
- * Owner: Member 1 only.
- *
- * Every page includes includes/bootstrap.php FIRST (session, guards, helpers), and sets
- * its own variables BEFORE including this file:
- *
- *   $base         path from this page back to the project root
- *                   index.php     -> ''      (or leave it unset)
- *                   pages/*.php   -> '../'
- *   $page_title   page name, e.g. 'مكتبة المقالات'  (the site name is added)
- *   $page_description   optional <meta name="description">
- *   $page_css     extra CSS files from /css, e.g. ['library.css']
- *   $body_class   optional class for <body>
- *
- */
 
 $base             = $base ?? '';
 $page_css         = $page_css ?? [];

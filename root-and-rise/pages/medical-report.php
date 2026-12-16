@@ -1,7 +1,4 @@
 <?php
-// Medical report the parent prepares and prints. Owner: Member 3.
-// It is NOT an official medical record, and the page says so.
-// It includes a "notes and questions for the doctor" field.
 $base   = '../';
 $access = 'user';
 require __DIR__ . '/../includes/bootstrap.php';

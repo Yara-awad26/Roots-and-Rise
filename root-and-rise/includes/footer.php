@@ -1,16 +1,4 @@
 <?php
-/**
- * includes/footer.php
- * --------------------------------------------------------------------------
- * The site footer, then the scripts, then closes </body></html>.
- * Owner: Member 1 only.
- *
- * Needs (set by the page): $base
- * Optional:                $is_logged_in
- *                          $page_scripts  extra JS files from /js, in the
- *                          order they must run, e.g.
- *                          ['child-form.js']
- */
 
 $base          = $base ?? '';
 $is_logged_in  = $is_logged_in ?? false;
@@ -39,7 +27,6 @@ $page_scripts  = $page_scripts ?? [];
         <ul class="footer__list">
 <?php if ($is_logged_in): ?>
           <li><a class="footer__link" href="<?= e($base) ?>pages/dashboard.php">الرئيسية</a></li>
-          <li><a class="footer__link" href="<?= e($base) ?>pages/health.php">صحتك</a></li>
           <li><a class="footer__link" href="<?= e($base) ?>pages/saved.php">المحفوظات</a></li>
 <?php else: ?>
           <li><a class="footer__link" href="<?= e($base) ?>pages/login.php">تسجيل الدخول</a></li>

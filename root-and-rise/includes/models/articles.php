@@ -1,8 +1,4 @@
 <?php
-/**
- * models/articles.php: the library (articles, guides, checklists, videos) and saved articles.
- * Owner: Member 2.
- */
 
 function article_categories(): array
 {

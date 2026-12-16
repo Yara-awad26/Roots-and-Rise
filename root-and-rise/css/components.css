@@ -1,32 +1,4 @@
 /* ==========================================================================
-   components.css — shared UI components
-   --------------------------------------------------------------------------
-   Owner: Member 1 only. Loaded after base.css, before each page's own CSS.
-   Naming: BEM  (.block, .block__element, .block--modifier).
-   Same rules as base.css: logical properties only, tokens only, no !important.
-
-   Contents
-     1. Buttons        .btn
-     2. Cards          .card
-     3. Forms          .form-*
-     4. Alerts         .alert
-     5. Badges         .badge
-     6. Chips          .chip
-     7. Empty state    .empty-state
-     8. Disclaimer     .disclaimer
-     9. Widget         .widget
-    10. Table          .table-wrap / .table
-    11. Progress       .progress
-    12. Breadcrumb     .breadcrumb
-    13. Navbar         .navbar
-    14. Footer         .footer
-
-   NOT in this file (each owner builds hers,):
-     .article-card (Member 2)   .guidance-card (Member 3)   .child-card (Member 1)
-   ========================================================================== */
-
-
-/* ==========================================================================
    1. Buttons
    Works on <button> and on <a class="btn">.
    ========================================================================== */

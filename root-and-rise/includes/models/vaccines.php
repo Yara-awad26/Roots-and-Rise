@@ -1,12 +1,4 @@
 <?php
-/**
- * models/vaccines.php: the vaccination schedule and each child's record.
- * Owner: Member 3.
- *
- * Nothing is added automatically: child_vaccinations only holds what the parent
- * ticked, with the date the parent typed (the date can stay empty).
- * The schedule is only used to decide what is still due or coming.
- */
 
 function vaccines_all(): array
 {
